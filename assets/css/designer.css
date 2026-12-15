@@ -1,0 +1,527 @@
+.mgois-designer {
+    --ink: #29252c;
+    --muted: #615b65;
+    --line: #ded9e0;
+    --accent: #653654;
+    --surface: #f7f3f6;
+    display: grid;
+    grid-template-columns: clamp(245px, 23%, 350px) minmax(0, 1fr) clamp(265px, 24%, 340px);
+    grid-template-rows: auto minmax(0, 1fr);
+    width: 100%;
+    height: max(580px, calc(100vh - 115px));
+    margin: 0 auto;
+    box-sizing: border-box;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-family: inherit
+}
+
+.site-main:has(.mgois-designer),
+.page-content:has(.mgois-designer),
+body:not([class*=elementor-page-]) .site-main:has(.mgois-designer) {
+    width: 100%;
+    max-width: none;
+    padding-inline: 0;
+    box-sizing: border-box
+}
+
+.mgois-studio-bar {
+    grid-column: 1 / -1;
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--line);
+    background: var(--surface)
+}
+
+.mgois-studio-bar h1 {
+    margin: 0;
+    color: var(--accent);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.4
+}
+
+.mgois-stage-wrap,
+.mgois-garment-panel,
+.mgois-panel {
+    min-width: 0;
+    min-height: 0
+}
+
+.mgois-stage-wrap {
+    display: flex;
+    flex-direction: column;
+    border-inline: 1px solid var(--line)
+}
+
+.mgois-stage {
+    position: relative;
+    flex: 1 1 0;
+    min-height: 0;
+    overflow: hidden;
+    background: #f4f0ea
+}
+
+.mgois-stage canvas {
+    display: block;
+    width: 100%;
+    height: 100%
+}
+
+.mgois-status {
+    padding: 7px 12px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 12px;
+    overflow-wrap: anywhere
+}
+
+.mgois-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 8px;
+    border-bottom: 1px solid var(--line)
+}
+
+.mgois-controls button,
+.mgois-summary-button {
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--accent);
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    min-height: 36px;
+    font: inherit;
+    font-size: 13px
+}
+
+.mgois-controls button:hover,
+.mgois-controls button:focus-visible,
+.mgois-summary-button {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: #fff
+}
+
+.mgois-garment-panel,
+.mgois-panel {
+    overflow: auto;
+    padding: 14px;
+    scrollbar-gutter: stable
+}
+
+.mgois-designer aside h2 {
+    margin: 0 0 14px;
+    color: var(--ink);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.4
+}
+
+.mgois-garment-panel {
+    display: grid;
+    grid-template-columns: 78px minmax(0, 1fr);
+    padding: 0
+}
+
+.mgois-tools {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px 7px;
+    border-inline-end: 1px solid var(--line)
+}
+
+.mgois-tools button {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 5px;
+    width: 100%;
+    min-height: 62px;
+    padding: 6px 2px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--accent);
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer
+}
+
+.mgois-tools button:hover {
+    border-color: var(--accent)
+}
+
+.mgois-tools button[aria-pressed="true"] {
+    background: var(--accent);
+    color: #fff
+}
+
+.mgois-tool-content {
+    padding: 14px 10px
+}
+
+.mgois-templates p {
+    margin: 8px 0 12px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.45
+}
+
+.mgois-embroidery-toggle,
+.mgois-template-grid button {
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer
+}
+
+.mgois-embroidery-toggle {
+    padding: 7px 10px
+}
+
+.mgois-template-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 104px), 1fr));
+    gap: 8px
+}
+
+.mgois-template-grid button {
+    display: grid;
+    align-content: start;
+    gap: 5px;
+    padding: 4px 4px 7px;
+    overflow-wrap: anywhere
+}
+
+.mgois-template-grid img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 3px
+}
+
+.mgois-placement {
+    display: grid;
+    gap: 7px;
+    min-width: 0;
+    margin: 0 0 12px;
+    padding: 8px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    font-size: 12px
+}
+
+.mgois-placement label {
+    display: flex;
+    align-items: center;
+    gap: 7px
+}
+
+.mgois-placement input {
+    margin: 0;
+    accent-color: var(--accent)
+}
+
+.mgois-option-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 104px), 1fr));
+    gap: 7px
+}
+
+.mgois-option-cards button {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    min-width: 0;
+    min-height: 44px;
+    padding: 8px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    font-size: 12px;
+    line-height: 1.25;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    cursor: pointer
+}
+
+.mgois-option-cards button:disabled {
+    opacity: .55;
+    cursor: default
+}
+
+.mgois-option-cards button[aria-pressed="true"],
+.mgois-embroidery-toggle[aria-pressed="true"],
+.mgois-template-grid button[aria-pressed="true"] {
+    border-color: var(--accent);
+    color: var(--accent);
+    box-shadow: inset 0 0 0 1px var(--accent)
+}
+
+.mgois-colours {
+    min-width: 0;
+    margin: 0 0 14px;
+    padding: 0 0 14px;
+    border: 0;
+    border-bottom: 1px solid var(--line)
+}
+
+.mgois-colours legend {
+    padding: 0;
+    font-size: 14px;
+    font-weight: 600
+}
+
+.mgois-colour-piece {
+    margin: 3px 0 8px;
+    color: var(--muted);
+    font-size: 12px
+}
+
+.mgois-swatches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px
+}
+
+.mgois-swatches button {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    background: var(--swatch-colour);
+    cursor: pointer
+}
+
+.mgois-swatches button[aria-pressed="true"] {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px
+}
+
+.mgois-swatches button[aria-pressed="true"]::after {
+    content: "\2713";
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--ink);
+    font: 700 12px/17px sans-serif;
+    text-align: center
+}
+
+.mgois-field {
+    display: block;
+    min-width: 0;
+    margin: 0 0 16px
+}
+
+.mgois-field span {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 7px
+}
+
+.mgois-field select {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 13px 12px;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+    border-radius: 2px
+}
+
+.mgois-tailor-details details {
+    border-top: 1px solid var(--line);
+    padding: 13px 0
+}
+
+.mgois-tailor-details summary {
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 13px
+}
+
+.mgois-advanced-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 14px
+}
+
+.mgois-advanced-grid label,
+.mgois-tailor-details>label {
+    display: block;
+    min-width: 0;
+    font-size: 12px;
+    font-weight: 600
+}
+
+.mgois-advanced-grid select,
+.mgois-tailor-details textarea {
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 5px;
+    padding: 10px;
+    border: 1px solid var(--line);
+    font: inherit;
+    background: #fff
+}
+
+.mgois-tailor-details textarea {
+    display: block
+}
+
+.mgois-measure-head {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 14px
+}
+
+.mgois-measure-head label,
+.mgois-measure-field {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    margin: 0 0 12px
+}
+
+.mgois-measure-head select,
+.mgois-measure-field input {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid var(--line);
+    font: inherit
+}
+
+.mgois-measure-help,
+.mgois-measure-field small {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.4;
+    font-weight: 400
+}
+
+.mgois-tailor-measures {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 14px
+}
+
+.mgois-measure-field em {
+    font-style: normal;
+    color: var(--muted);
+    font-weight: 400
+}
+
+.mgois-live-summary {
+    margin-top: 16px;
+    padding: 14px;
+    background: #faf8f5;
+    border: 1px solid var(--line);
+    font-size: 12px;
+    line-height: 1.5
+}
+
+.mgois-live-summary h3,
+.mgois-live-summary h4 {
+    margin: 0 0 6px
+}
+
+.mgois-live-summary h4 {
+    margin-top: 12px
+}
+
+.mgois-live-summary p {
+    margin: 0
+}
+
+.mgois-summary-button {
+    width: 100%;
+    margin-top: 14px;
+    text-align: left
+}
+
+.mgois-designer button:focus-visible,
+.mgois-designer select:focus-visible,
+.mgois-designer input:focus-visible,
+.mgois-designer textarea:focus-visible {
+    outline: 3px solid #d37a9b;
+    outline-offset: 2px
+}
+
+.mgois-designer [hidden] {
+    display: none !important
+}
+
+@media (max-width: 920px) {
+    .mgois-designer {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-rows: auto auto auto;
+        height: auto
+    }
+
+    .mgois-stage-wrap {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        border-inline: 0;
+        border-bottom: 1px solid var(--line)
+    }
+
+    .mgois-stage {
+        flex: none;
+        height: clamp(300px, 52vh, 540px)
+    }
+
+    .mgois-garment-panel,
+    .mgois-panel {
+        overflow: visible;
+        scrollbar-gutter: auto
+    }
+
+    .mgois-panel {
+        border-inline-start: 1px solid var(--line)
+    }
+}
+
+@media (max-width: 600px) {
+    .mgois-designer {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto auto auto auto
+    }
+
+    .mgois-panel {
+        border-inline-start: 0;
+        border-top: 1px solid var(--line)
+    }
+
+    .mgois-controls button {
+        flex: 1 0 auto
+    }
+}
+
+.mgois-designer .mgois-field select:focus-visible {
+    outline-offset: -3px
+}
