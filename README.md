@@ -1,4 +1,4 @@
-# MGOIS 3D Clothing Designer
+# 3D Clothing Designer
 
 A WordPress plugin for previewing women's Pakistani outfits in 3D. Customize a qamees, shalwar, and dupatta, then review the selected styles and measurements in a live tailor summary.
 
