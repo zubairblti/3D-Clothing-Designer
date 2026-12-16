@@ -347,71 +347,88 @@ body:not([class*=elementor-page-]) .site-main:has(.mgois-designer) {
     border-radius: 2px
 }
 
-.mgois-tailor-details details {
+.mgois-tailor-details details,
+.mgois-style-details details {
     border-top: 1px solid var(--line);
     padding: 13px 0
 }
 
-.mgois-tailor-details summary {
+.mgois-tailor-details summary,
+.mgois-style-details summary {
     cursor: pointer;
     font-weight: 600;
     font-size: 13px
 }
 
-.mgois-advanced-grid {
+.mgois-advanced-grid,
+.mgois-measure-head,
+.mgois-tailor-measures {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
-    margin-top: 14px
+    margin-top: 12px
 }
 
 .mgois-advanced-grid label,
-.mgois-tailor-details>label {
-    display: block;
-    min-width: 0;
-    font-size: 12px;
-    font-weight: 600
-}
-
-.mgois-advanced-grid select,
-.mgois-tailor-details textarea {
-    width: 100%;
-    box-sizing: border-box;
-    margin-top: 5px;
-    padding: 10px;
-    border: 1px solid var(--line);
-    font: inherit;
-    background: #fff
-}
-
-.mgois-tailor-details textarea {
-    display: block
-}
-
-.mgois-measure-head {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-    margin-top: 14px
-}
-
 .mgois-measure-head label,
-.mgois-measure-field {
-    display: block;
+.mgois-measure-field,
+.mgois-notes-field {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+    margin: 0;
+    color: var(--ink);
     font-size: 12px;
     font-weight: 600;
-    margin: 0 0 12px
+    line-height: 1.4;
+    overflow-wrap: anywhere
 }
 
-.mgois-measure-head select,
-.mgois-measure-field input {
+.mgois-advanced-grid label,
+.mgois-measure-head label {
+    grid-template-rows: 1fr auto
+}
+
+.mgois-designer .mgois-advanced-grid select,
+.mgois-designer .mgois-measure-head select,
+.mgois-designer .mgois-measure-field input,
+.mgois-designer .mgois-notes-field textarea {
     display: block;
+    min-width: 0;
     width: 100%;
+    max-width: 100%;
     box-sizing: border-box;
-    padding: 10px;
-    margin-top: 5px;
+    height: 42px;
+    margin: 0;
+    padding: 8px 10px;
     border: 1px solid var(--line);
-    font: inherit
+    border-radius: 6px;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+    font-weight: 400
+}
+
+.mgois-notes-field {
+    margin-top: 12px
+}
+
+.mgois-designer .mgois-notes-field textarea {
+    height: auto;
+    min-height: 108px;
+    resize: vertical
+}
+
+.mgois-panel {
+    container-type: inline-size
+}
+
+@container (max-width: 220px) {
+
+    .mgois-measure-head,
+    .mgois-tailor-measures {
+        grid-template-columns: minmax(0, 1fr)
+    }
 }
 
 .mgois-measure-help,
@@ -424,13 +441,26 @@ body:not([class*=elementor-page-]) .site-main:has(.mgois-designer) {
 }
 
 .mgois-tailor-measures {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-    margin-top: 14px
+    row-gap: 6px
+}
+
+.mgois-measure-field {
+    grid-template-rows: minmax(2.8em, auto) auto 1fr
+}
+
+.mgois-measure-field small {
+    padding-bottom: 8px
+}
+
+@supports (grid-template-rows: subgrid) {
+    .mgois-measure-field {
+        grid-row: span 3;
+        grid-template-rows: subgrid
+    }
 }
 
 .mgois-measure-field em {
+    display: block;
     font-style: normal;
     color: var(--muted);
     font-weight: 400
@@ -439,29 +469,222 @@ body:not([class*=elementor-page-]) .site-main:has(.mgois-designer) {
 .mgois-live-summary {
     margin-top: 16px;
     padding: 14px;
-    background: #faf8f5;
+    background: var(--surface);
     border: 1px solid var(--line);
+    border-radius: 10px;
     font-size: 12px;
     line-height: 1.5
 }
 
-.mgois-live-summary h3,
-.mgois-live-summary h4 {
-    margin: 0 0 6px
+.mgois-summary-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 10px
 }
 
-.mgois-live-summary h4 {
-    margin-top: 12px
+.mgois-live-summary .mgois-summary-header h3 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.25
 }
 
-.mgois-live-summary p {
+.mgois-summary-header span {
+    padding: 2px 8px;
+    border-radius: 12px;
+    background: #fff;
+    color: var(--accent);
+    font-weight: 700
+}
+
+.mgois-live-summary .mgois-summary-meta {
+    margin: 5px 0 12px;
+    color: var(--muted)
+}
+
+.mgois-summary-garment {
+    margin-top: 8px;
+    padding: 10px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: #fff
+}
+
+.mgois-live-summary .mgois-summary-garment h4,
+.mgois-live-summary .mgois-summary-garment h5 {
+    margin: 0 0 5px;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4
+}
+
+.mgois-live-summary .mgois-summary-garment h5 {
+    margin-top: 8px;
+    font-size: 12px
+}
+
+.mgois-live-summary .mgois-summary-rows {
     margin: 0
+}
+
+.mgois-summary-rows>div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: 4px 10px;
+    padding-block: 3px;
+    overflow-wrap: anywhere
+}
+
+.mgois-summary-rows dt {
+    color: var(--muted)
+}
+
+.mgois-summary-rows dd {
+    margin: 0;
+    font-weight: 600
+}
+
+.mgois-live-summary .mgois-summary-empty,
+.mgois-live-summary .mgois-summary-notes {
+    margin: 6px 0 0;
+    overflow-wrap: anywhere
+}
+
+.mgois-summary-empty {
+    color: var(--muted)
+}
+
+.mgois-summary-notes {
+    white-space: pre-wrap
 }
 
 .mgois-summary-button {
     width: 100%;
     margin-top: 14px;
     text-align: left
+}
+
+.mgois-checkout {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line)
+}
+
+.mgois-checkout-price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 10px;
+    font-size: 13px
+}
+
+.mgois-checkout-price strong {
+    color: var(--accent);
+    font-size: 18px
+}
+
+.mgois-checkout .mgois-add-to-cart {
+    position: relative;
+    margin-top: 8px;
+    min-height: 44px;
+    text-align: center
+}
+
+.mgois-add-to-cart:disabled:not([aria-busy="true"]) {
+    opacity: .6;
+    cursor: default
+}
+
+.mgois-cart-loader {
+    display: none;
+    position: absolute;
+    inset: 0;
+    place-items: center;
+    pointer-events: none
+}
+
+.mgois-add-to-cart[aria-busy="true"] .mgois-cart-loader {
+    display: grid
+}
+
+.mgois-add-to-cart[aria-busy="true"] .mgois-cart-button-label {
+    visibility: hidden
+}
+
+.mgois-cart-loader img {
+    width: 26px;
+    height: 26px;
+    object-fit: contain
+}
+
+.mgois-cart-loader:not(:has(img))::before,
+.mgois-cart-overlay-icon:not(:has(img))::before {
+    content: "";
+    width: 22px;
+    height: 22px;
+    border: 2px solid currentColor;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: mgois-cart-spin .8s linear infinite
+}
+
+.mgois-cart-overlay:not([open]),
+.mgois-cart-overlay[hidden] {
+    display: none !important
+}
+
+.mgois-cart-overlay[open] {
+    position: fixed;
+    inset: 0;
+    width: max-content;
+    height: fit-content;
+    margin: auto;
+    max-width: min(340px, calc(100vw - 40px));
+    padding: 22px;
+    border: 0;
+    border-radius: 14px;
+    color: #25202a;
+    background: #fff;
+    box-shadow: 0 16px 48px #24192138
+}
+
+.mgois-cart-overlay::backdrop {
+    background: #24192180
+}
+
+body:has(.mgois-cart-overlay[open]) {
+    overflow: hidden
+}
+
+.mgois-cart-overlay-content {
+    display: grid;
+    justify-items: center;
+    gap: 12px;
+    text-align: center;
+    font-weight: 600
+}
+
+.mgois-cart-overlay-icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px
+}
+
+@keyframes mgois-cart-spin {
+    to {
+        transform: rotate(360deg)
+    }
+}
+
+.mgois-cart-status {
+    margin: 8px 0 0;
+    color: var(--ink);
+    font-size: 12px
 }
 
 .mgois-designer button:focus-visible,
